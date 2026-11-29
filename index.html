@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- maximum-scale=1 stops iOS zooming in when you tap a control with text under 16px (the 13px dropdowns),
+         a zoom it doesn't always undo, which shoves the fixed tab bar off the bottom. Pinch zoom still works. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Courtside" />
+    <link rel="apple-touch-icon" href="/courtside/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/courtside/icon-192.png" />
+    <link rel="manifest" href="/courtside/manifest.webmanifest" />
+    <title>Courtside</title>
+    <script>
+      // The saved theme (Settings > Theme) before the first paint, so light mode doesn't flash dark. src/lib.js keeps it current.
+      try {
+        var t = JSON.parse(localStorage.getItem('courtside.settings') || '{}').theme || 'dark';
+        var dark = t === 'system' ? !matchMedia('(prefers-color-scheme: light)').matches : t !== 'light';
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        if (!dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f2f2f7');
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/courtside/assets/index-DMZ0cXEo.js"></script>
+    <link rel="stylesheet" crossorigin href="/courtside/assets/index-CVXjpWw5.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

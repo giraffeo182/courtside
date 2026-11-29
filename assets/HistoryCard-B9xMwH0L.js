@@ -1,0 +1,1 @@
+import{l as t}from"./index-DMZ0cXEo.js";const s=(n,a,o="")=>t(n,`/history?v=${a}${o}`),i={nfl:"Super Bowl",nba:"NBA Finals",nhl:"Stanley Cup",mlb:"World Series",wnba:"WNBA Finals",mcbb:"NCAA tournament",wcbb:"NCAA tournament",cfb:"National champions"};export{i as T,s as h};
